@@ -64,7 +64,49 @@ footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);fon
   <section id="contul-meu"><div class="section-head"><div><div class="eyebrow2">Zona jucătorului</div><h2>Contul meu</h2></div><p>Completează datele competitive ale profilului.</p></div>
     <div id="signedOut" class="empty">Conectează-te cu Discord pentru a-ți crea și administra profilul.</div>
     <div id="profileArea" class="profile-layout hidden"><div class="panel"><div class="profile-top"><img id="profileAvatar" class="avatar" alt=""><div><h3 id="profileName">Jucător</h3><p id="profileDiscord" class="notice">Cont Discord conectat</p></div></div><div class="profile-stats"><div class="stat"><b id="profilePlatform">—</b><span>Platformă</span></div><div class="stat"><b id="profileRank">—</b><span>Rank</span></div><div class="stat"><b id="profileKd">0.00</b><span>KD</span></div></div></div>
-      <div class="panel"><h3>Editează profilul</h3><form id="profileForm" class="form-grid"><div class="field full"><label>Nickname Standoff 2</label><input id="gameNickname" maxlength="32" placeholder="Nickname-ul tău"></div><div class="field"><label>Platformă</label><select id="profilePlatformInput"><option value="">Alege platforma</option><option>PC</option><option>MOBILE</option></select></div><div class="field"><label>Rank</label><input id="rankInput" maxlength="32" placeholder="Ex: Master"></div><div class="field"><label>KD</label><input id="kdInput" type="number" min="0" max="99.99" step="0.01" placeholder="Ex: 1.65"></div><div class="field full"><button class="btn primary" type="submit">Salvează profilul</button></div></form></div>
+   
+<div class="panel">
+<h3>Editează profilul</h3>
+<form id="profileForm" class="form-grid">
+<div class="field full">
+<label>Nickname Standoff 2</label>
+<input id="gameNickname" maxlength="32" placeholder="Nickname-ul tău">
+</div>
+<div class="field">
+<label>Platformă</label>
+<select id="profilePlatformInput">
+<option value="">Alege platforma</option>
+<option>PC</option>
+<option>MOBILE</option>
+</select>
+</div>
+<div class="field">
+<label>Țara</label>
+<select id="countryInput">
+<option value="România">🇷🇴 România</option>
+<option value="United Kingdom">🇬🇧 United Kingdom</option>
+<option value="Germany">🇩🇪 Germania</option>
+<option value="France">🇫🇷 Franța</option>
+<option value="Italy">🇮🇹 Italia</option>
+<option value="Spain">🇪🇸 Spania</option>
+<option value="Moldova">🇲🇩 Moldova</option>
+<option value="Other">🌍 Altă țară</option>
+</select>
+</div>
+<div class="field">
+<label>Rank</label>
+<input id="rankInput" maxlength="32" placeholder="Ex: Master">
+</div>
+<div class="field">
+<label>KD</label>
+<input id="kdInput" type="number" min="0" max="99.99" step="0.01" placeholder="Ex: 1.65">
+</div>
+<div class="field full">
+<button class="btn primary" type="submit">Salvează profilul</button>
+</div>
+</form>
+</div>
+
     </div>
   </section>
 </main>
