@@ -428,6 +428,21 @@ footer{
     <div id="profileArea" class="profile-layout hidden"><div class="panel"><div class="profile-top"><img id="profileAvatar" class="avatar" alt=""><div><h3 id="profileName">Jucător</h3><p id="profileDiscord" class="notice">Cont Discord conectat</p></div></div><div class="profile-stats"><div class="stat"><b id="profilePlatform">—</b><span>Platformă</span></div><div class="stat"><b id="profileRank">—</b><span>Rank</span></div><div class="stat"><b id="profileKd">0.00</b><span>KD</span></div></div></div>
    
 <div class="panel">
+<h3>ELO-ul meu</h3>
+
+<div class="profile-stats">
+  <div class="stat">
+    <span>ALLIES ELO</span>
+    <strong id="alliesElo">1000</strong>
+  </div>
+
+  <div class="stat">
+    <span>COMPETITIVE ELO</span>
+    <strong id="competitiveElo">1000</strong>
+  </div>
+</div>
+</div>
+<div class="panel">
 <h3>Editează profilul</h3>
 <form id="profileForm" class="form-grid">
 <div class="field full">
@@ -518,12 +533,52 @@ function setSignedIn(user){
  $('userChip').classList.toggle('hidden',!signed);$('signedOut').classList.toggle('hidden',signed);$('profileArea').classList.toggle('hidden',!signed);
  if(signed){const name=displayName(user),av=avatarFor(user);$('navName').textContent=name;$('profileName').textContent=name;$('profileDiscord').textContent='Conectat prin Discord';$('navAvatar').src=av;$('profileAvatar').src=av;}
 }
+
 async function loadProfile(){
  if(!currentUser)return;
- const {data,error}=await supabase.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
- if(error){toast('Nu am putut încărca profilul: '+error.message);return}
+
+ const {data,error}=await supabase
+  .from('profiles')
+  .select('*')
+  .eq('id',currentUser.id)
+  .maybeSingle();
+
+ if(error){
+  toast('Nu am putut încărca profilul: '+error.message);
+  return;
+ }
+
  currentProfile=data;
- if(data){$('gameNickname').value=data.game_nickname||'';$('profilePlatformInput').value=data.platform||'';$('rankInput').value=data.rank||'';$('kdInput').value=data.kd??'';$('profilePlatform').textContent=data.platform||'—';$('profileRank').textContent=data.rank||'—';$('profileKd').textContent=Number(data.kd||0).toFixed(2);}
+
+ if(data){
+  $('gameNickname').value=data.game_nickname||'';
+  $('profilePlatformInput').value=data.platform||'';
+  $('rankInput').value=data.rank||'';
+  $('kdInput').value=data.kd??'';
+
+  $('profilePlatform').textContent=data.platform||'—';
+  $('profileRank').textContent=data.rank||'—';
+  $('profileKd').textContent=Number(data.kd||0).toFixed(2);
+ }
+
+ const {data:ratings,error:ratingError}=await supabase
+  .from('player_ratings')
+  .select('mode,elo,wins,losses')
+  .eq('player_id',currentUser.id);
+
+ if(ratingError){
+  console.error('ELO:',ratingError.message);
+  return;
+ }
+
+ const allies=ratings.find(r=>r.mode==='Allies');
+ const competitive=ratings.find(r=>r.mode==='Competitive');
+
+ const alliesElement=$('alliesElo');
+ const competitiveElement=$('competitiveElo');
+
+ if(alliesElement) alliesElement.textContent=allies?allies.elo:'1000';
+ if(competitiveElement) competitiveElement.textContent=competitive?competitive.elo:'1000';
 }
 async function loadTeams(){
  const {data,error}=await supabase.from('teams').select('id,name,tag,platform,created_at').order('created_at',{ascending:false}).limit(30);
