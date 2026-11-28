@@ -233,7 +233,6 @@ async function loadLeaderboard(){
 
   renderLeaderboard('all');
 }
-
 $('loginBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin}});
  if(error)toast('Eroare Discord: '+error.message);
