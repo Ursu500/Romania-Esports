@@ -220,7 +220,7 @@ $('profileForm').addEventListener('submit',async(e)=>{
  e.preventDefault();if(!currentUser)return toast('Conectează-te mai întâi.');
  const kd=Number($('kdInput').value||0);
  if(kd<0||kd>99.99)return toast('Introdu un KD valid.');
- const payload={id:currentUser.id,username:displayName(currentUser),avatar_url:avatarFor(currentUser),game_nickname:$('gameNickname').value.trim()||null,platform:$('profilePlatformInput').value||null,rank:$('rankInput').value.trim()||null,kd};
+const payload={id:currentUser.id,username:displayName(currentUser),avatar_url:avatarFor(currentUser),game_nickname:$('gameNickname').value.trim()||null,platform:$('profilePlatformInput').value||null,country:$('countryInput').value||'România',rank:$('rankInput').value.trim()||null,kd};
  const {error}=await supabase.from('profiles').update(payload).eq('id',currentUser.id);
  if(error){toast('Nu am putut salva profilul: '+error.message);return}
  toast('Profilul a fost salvat!');await loadProfile();await loadLeaderboard();
