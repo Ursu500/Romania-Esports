@@ -112,12 +112,63 @@ async function loadTournaments(){
  $('tournamentCount').textContent=data.length;
  $('tournamentList').innerHTML=data.length?data.map(t=>`<div class="list-item"><div><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.platform)} • ${escapeHtml(t.format)} • Premiu: ${escapeHtml(t.prize||'Anunț în curând')}</small></div><span class="status">${escapeHtml((t.status||'upcoming').toUpperCase())}</span></div>`).join(''):'<div class="empty">Nu există turnee publicate momentan.</div>';
 }
+
 async function loadLeaderboard(){
- const {data,error}=await supabase.from('profiles').select('username,game_nickname,platform,rank,kd').order('kd',{ascending:false}).limit(20);
- if(error){$('leaderboard').innerHTML='<div class="empty">Nu s-a putut încărca clasamentul.</div>';return}
- $('playerCount').textContent=data.length;
- $('leaderboard').innerHTML=data.length?data.map((p,i)=>`<div class="list-item"><div><strong>#${i+1} ${escapeHtml(p.game_nickname||p.username||'Jucător')}</strong><small>${escapeHtml(p.platform||'Platformă nespecificată')} • ${escapeHtml(p.rank||'Rank nespecificat')}</small></div><span class="tag">KD ${Number(p.kd||0).toFixed(2)}</span></div>`).join(''):'<div class="empty">Clasamentul se va popula când jucătorii își completează profilurile.</div>';
+ const {data,error}=await supabase
+  .from('profiles')
+  .select('username,game_nickname,platform,rank,kd')
+  .order('kd',{ascending:false});
+
+ if(error){
+  $('leaderboard').innerHTML='<div class="empty">Nu s-a putut încărca clasamentul.</div>';
+  return;
+ }
+
+ const players=data||[];
+
+ $('leaderboard').innerHTML=`
+  <div style="margin-bottom:15px">
+   <select id="leaderboardFilter" class="input">
+    <option value="all">GENERAL</option>
+    <option value="pc">PC</option>
+    <option value="mobile">MOBILE</option>
+   </select>
+  </div>
+  <div id="leaderboardList"></div>
+ `;
+
+ function renderLeaderboard(filter){
+  let filtered=players.filter(p=>{
+   const platform=String(p.platform||'').toLowerCase();
+   if(filter==='pc') return platform.includes('pc');
+   if(filter==='mobile') return platform.includes('mobile') || platform.includes('telefon');
+   return true;
+  });
+
+  $('playerCount').textContent=filtered.length;
+
+  $('leaderboardList').innerHTML=filtered.length
+   ?filtered.map((p,i)=>`
+    <div class="list-item">
+     <div>
+      <strong>${i+1===1?'🥇':i+1===2?'🥈':i+1===3?'🥉':'#'+(i+1)}
+       ${escapeHtml(p.game_nickname||p.username||'Jucător')}
+      </strong>
+      <small>${escapeHtml(p.platform||'Platformă nespecificată')} • ${escapeHtml(p.rank||'Rank nespecificat')}</small>
+     </div>
+     <span class="tag">KD ${Number(p.kd||0).toFixed(2)}</span>
+    </div>
+   `).join('')
+   :'<div class="empty">Nu există jucători în această categorie.</div>';
+ }
+
+ $('leaderboardFilter').addEventListener('change',e=>{
+  renderLeaderboard(e.target.value);
+ });
+
+ renderLeaderboard('all');
 }
+
 $('loginBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin}});
  if(error)toast('Eroare Discord: '+error.message);
