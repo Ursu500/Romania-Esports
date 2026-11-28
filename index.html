@@ -3,53 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d1b">
-<title>ROMANIA ESPORTS — Standoff 2</title>
+<meta name="theme-color" content="#07101f">
+<title>ROMANIA ESPORTS — Competitive Hub</title>
 <style>
-:root{--bg:#080d1b;--panel:#101a30;--panel2:#14213b;--line:#263653;--blue:#42a5ff;--cyan:#6ce7ff;--white:#f4f8ff;--muted:#9eacc5;--green:#4de0a1}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#173c68 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#080d1beF;border-bottom:1px solid #263653;backdrop-filter:blur(16px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.4px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#48b7ff,#2754e8);display:grid;place-items:center;font-weight:1000;color:#061020;box-shadow:0 0 28px #258bff55}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px}.links{display:flex;gap:24px;color:#c5d2e7;font-weight:650}.links a:hover{color:var(--cyan)}.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:9px}
-.hero{padding:78px 0 58px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.99;letter-spacing:-3px;margin:16px 0}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:17px;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:12px;padding:13px 19px;font-weight:850;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}.primary{background:linear-gradient(110deg,#48baff,#4264ff);color:#061020;box-shadow:0 10px 30px #247bff35}.secondary{background:#14213b;border:1px solid #314766;color:white}.hero-card{background:linear-gradient(145deg,#172d50,#10182b);border:1px solid #2d4a70;border-radius:25px;padding:26px;position:relative;overflow:hidden;min-height:290px}.hero-card:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #59baff44;border-radius:50%;right:-55px;top:20px;box-shadow:0 0 0 24px #59baff0b,0 0 0 50px #59baff08}.hero-card .big{font-size:56px;font-weight:1000;line-height:1;margin:30px 0 8px;color:#fff}.hero-card p{font-size:14px}.pill{display:inline-block;border:1px solid #3c6593;color:#9bdcff;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:850;letter-spacing:1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:5px 0 62px}.stat{background:#101a30;border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font-size:27px}.stat span{color:var(--muted);font-size:12px}
-section{padding:30px 0 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.section-head h2{font-size:30px;margin:5px 0}.section-head p{color:var(--muted);margin:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{padding:10px 17px;border:1px solid var(--line);border-radius:10px;background:#101a30;color:#c7d4e8;font-weight:800;cursor:pointer}.tab.active{background:#173b65;border-color:#429fff;color:#fff;box-shadow:0 0 20px #288bff22}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.mode{background:linear-gradient(145deg,#14233e,#0f1729);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.2s}.mode:hover{transform:translateY(-4px);border-color:#4baeff}.mode .symbol{font-size:26px}.mode h3{font-size:21px;margin:10px 0 3px}.mode p{color:var(--muted);margin:0 0 17px}.mode-foot{display:flex;justify-content:space-between;align-items:center;color:#a9c9ed;font-size:12px;font-weight:800}
-.tournament{background:linear-gradient(120deg,#142a4b,#10192c);border:1px solid #2b4d75;border-radius:20px;padding:24px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.tournament h3{margin:8px 0;font-size:24px}.tournament p{color:var(--muted);margin:0}.tag{font-size:11px;font-weight:900;color:#75e8ba;background:#12382f;border:1px solid #286b55;padding:5px 9px;border-radius:99px}.notice{border:1px dashed #365477;border-radius:14px;padding:16px;color:var(--muted);font-size:13px;margin-top:16px}
-.formbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;background:#101a30;border:1px solid var(--line);border-radius:22px;padding:25px}.formbox h3{font-size:25px;margin:4px 0 10px}.formbox p{color:var(--muted)}form{display:grid;grid-template-columns:1fr 1fr;gap:13px}label{font-size:12px;color:#b9c9df;font-weight:800}input,select,textarea{width:100%;margin-top:6px;background:#091224;color:white;border:1px solid #30425e;border-radius:10px;padding:12px;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--blue)}.full{grid-column:1/-1}.form-msg{color:var(--green);font-size:13px;min-height:20px}
-footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-card{min-height:220px}.grid{grid-template-columns:1fr 1fr}.formbox{grid-template-columns:1fr}.links{display:none}.menu{display:block}.stats{margin-bottom:35px}}
-@media(max-width:540px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.tournament{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}form{grid-template-columns:1fr}.full{grid-column:auto}}
+:root{--bg:#070d18;--panel:#0d1728;--panel2:#101e33;--line:#20324b;--text:#eef5ff;--muted:#91a4bd;--blue:#278cff;--cyan:#52d7ff;--green:#45d6a0;--red:#ff6b7d;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#15345b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;padding:0 24px}
+header{height:78px;border-bottom:1px solid #ffffff12;background:#07101feF;position:sticky;top:0;z-index:10;backdrop-filter:blur(18px)}
+.top{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.08em}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#54d9ff);display:grid;place-items:center;color:#06101d;font-weight:1000;font-size:17px;box-shadow:0 8px 30px #278cff55}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.22em;margin-top:-3px}
+nav{display:flex;gap:22px}nav a{color:#b5c5d9;text-decoration:none;font-size:13px;font-weight:700}nav a:hover{color:white}.right{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--line);background:#14243a;color:var(--text);border-radius:11px;padding:11px 16px;font-weight:800;font-size:13px}.btn:hover{border-color:#4c9fff;background:#19304d}.primary{background:linear-gradient(100deg,#1977ef,#36baff);border:0;color:#03101f;box-shadow:0 8px 24px #168bff35}.primary:hover{filter:brightness(1.1)}.ghost{background:transparent}.user-chip{display:flex;align-items:center;gap:9px;color:#dbe8f8;font-size:12px}.avatar{width:32px;height:32px;border-radius:50%;object-fit:cover;background:#203653}
+.hero{padding:76px 0 48px;display:grid;grid-template-columns:1.25fr .75fr;gap:38px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#6ccfff;font-size:11px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:20px 0}h1 span{background:linear-gradient(90deg,#4b9dff,#67e0ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:640px;color:var(--muted);font-size:16px;line-height:1.8}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.hero-card{background:linear-gradient(145deg,#122b49,#0b1729 65%);border:1px solid #315477;border-radius:24px;padding:26px;box-shadow:0 25px 80px #0006;position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #4e9de633;border-radius:50%;right:-85px;top:-90px;box-shadow:0 0 0 25px #4e9de610,0 0 0 55px #4e9de608}.card-kicker{color:#82caff;font-size:10px;letter-spacing:.2em;font-weight:900}.hero-card h2{font-size:27px;margin:12px 0 5px}.hero-card p{font-size:13px;margin:0}.stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:24px}.stat{background:#07132388;border:1px solid #ffffff12;border-radius:14px;padding:14px}.stat b{font-size:24px;display:block}.stat span{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+section{padding:36px 0 48px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{font-size:25px;margin:4px 0 0;letter-spacing:-.03em}.section-head p{color:var(--muted);margin:0;font-size:13px}.eyebrow2{color:#64bfff;font-size:10px;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.panel{background:linear-gradient(145deg,#101d30,#0b1525);border:1px solid var(--line);border-radius:var(--radius);padding:20px}.panel h3{margin:8px 0;font-size:18px}.panel p{color:var(--muted);font-size:13px;margin:0}.platform-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1a3554;color:#70c9ff;font-size:20px}.format-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.tag{font-size:11px;font-weight:800;color:#b9d9ff;background:#142b46;border:1px solid #28486b;padding:6px 10px;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list{display:grid;gap:10px}.list-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px;background:#0a1525;border:1px solid #1d3048;border-radius:13px}.list-item strong{display:block;font-size:13px}.list-item small{color:var(--muted);font-size:11px}.status{font-size:10px;color:#70e5b8;background:#12352f;padding:5px 8px;border-radius:99px;font-weight:900}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#a8bad0;font-weight:800}.field input,.field select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #2a405b;background:#081322;color:white;outline:none}.field input:focus,.field select:focus{border-color:#399cff}.notice{color:var(--muted);font-size:12px;margin-top:12px}.hidden{display:none!important}.empty{padding:22px;text-align:center;border:1px dashed #2b405b;border-radius:14px;color:var(--muted);font-size:13px}
+.profile-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}.profile-top{display:flex;align-items:center;gap:13px}.profile-top .avatar{width:56px;height:56px}.profile-top h3{margin:0}.profile-top p{margin:2px 0}.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.profile-stats .stat b{font-size:19px}
+footer{border-top:1px solid #ffffff12;padding:28px 0 40px;color:var(--muted);font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.toast{position:fixed;right:22px;bottom:22px;background:#12243a;border:1px solid #345273;color:white;padding:13px 17px;border-radius:12px;box-shadow:0 12px 40px #0008;z-index:30;max-width:min(420px,calc(100vw - 44px));font-size:13px}
+@media(max-width:850px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:50px}.grid{grid-template-columns:1fr 1fr}.profile-layout,.two{grid-template-columns:1fr}}
+@media(max-width:560px){.shell{padding:0 16px}.grid{grid-template-columns:1fr}.hero{padding-top:38px}h1{font-size:46px}.section-head{align-items:start;flex-direction:column}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.right .user-chip span{display:none}.brand{font-size:12px}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span class="logo">RE</span><span>ROMANIA ESPORTS<small>STANDOFF 2 COMMUNITY</small></span></a>
-<nav class="links"><a href="#divizii">Divizii</a><a href="#formate">Formate</a><a href="#turnee">Turnee</a><a href="#inscriere">Înscriere</a></nav>
-<button class="menu" onclick="document.querySelector('.links').style.display=document.querySelector('.links').style.display==='flex'?'none':'flex'">Meniu</button>
+<header><div class="shell top">
+  <a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="mark">RE</span><span>ROMANIA ESPORTS<small>COMPETITIVE HUB</small></span></a>
+  <nav><a href="#divizii">DIVIZII</a><a href="#turnee">TURNEE</a><a href="#echipe">ECHIPE</a><a href="#clasament">CLASAMENT</a></nav>
+  <div class="right"><div id="userChip" class="user-chip hidden"><img id="navAvatar" class="avatar" alt=""><span id="navName"></span></div><button id="loginBtn" class="btn primary">Conectare Discord</button><button id="logoutBtn" class="btn ghost hidden">Ieșire</button></div>
 </div></header>
-<main class="wrap">
-<div class="hero">
-<div><div class="eyebrow">Competiții • Comunitate • Fair-play</div><h1>JOACĂ.<br><span>CONCUREAZĂ.</span><br>CU ROMÂNIA.</h1><p>Platformă dedicată jucătorilor români de Standoff 2. Competiții organizate separat pentru PC și Mobile, de la dueluri 1v1 până la confruntări 5v5.</p><div class="actions"><a class="btn primary" href="#inscriere">Înscrie-te la turneu ↗</a><a class="btn secondary" href="#divizii">Explorează diviziile</a></div></div>
-<div class="hero-card"><span class="pill">ROMANIAN ESPORTS HUB</span><div class="big">RO<span style="color:var(--cyan)">/</span>02</div><h2>Următorul nivel începe aici.</h2><p>O singură comunitate. Două divizii distincte. Zero meciuri PC vs Mobile.</p></div>
-</div>
-<div class="stats"><div class="stat"><strong>02</strong><span>DIVIZII SEPARATE</span></div><div class="stat"><strong>03</strong><span>FORMATE DE JOC</span></div><div class="stat"><strong>100%</strong><span>FOCUS ROMÂNIA</span></div></div>
-<section id="divizii"><div class="section-head"><div><div class="eyebrow">Alege platforma</div><h2>Diviziile noastre</h2><p>PC și Mobile au competiții și clasamente separate.</p></div></div>
-<div class="grid"><article class="mode"><div class="symbol">🖥️</div><h3>Divizia PC</h3><p>Turnee dedicate jucătorilor de Standoff 2 pe PC.</p><div class="mode-foot"><span>DOAR PC</span><span>→</span></div></article><article class="mode"><div class="symbol">📱</div><h3>Divizia Mobile</h3><p>Turnee dedicate jucătorilor de Standoff 2 pe telefon sau tabletă.</p><div class="mode-foot"><span>DOAR MOBILE</span><span>→</span></div></article><article class="mode"><div class="symbol">🇷🇴</div><h3>Comunitatea RO</h3><p>Un spațiu pentru jucătorii români, echipe și organizatori.</p><div class="mode-foot"><span>ROMÂNIA</span><span>→</span></div></article></div></section>
-<section id="formate"><div class="section-head"><div><div class="eyebrow">Alege provocarea</div><h2>Formate competitive</h2><p>Același format poate exista separat în fiecare divizie.</p></div></div>
-<div class="grid"><article class="mode"><div class="symbol">⚔️</div><h3>1v1 — Duel</h3><p>Un jucător împotriva altui jucător. Demonstrează-ți skill-ul.</p><div class="mode-foot"><span>SOLO</span><span>01</span></div></article><article class="mode"><div class="symbol">⚡</div><h3>2v2 — Duo</h3><p>Fă echipă cu un coechipier și luptați pentru victorie.</p><div class="mode-foot"><span>ECHIPE DE 2</span><span>02</span></div></article><article class="mode"><div class="symbol">🏆</div><h3>5v5 — Team</h3><p>Coordonare, strategie și joc de echipă la cel mai înalt nivel.</p><div class="mode-foot"><span>ECHIPE DE 5</span><span>03</span></div></article></div></section>
-<section id="turnee"><div class="section-head"><div><div class="eyebrow">Calendar competițional</div><h2>Turnee</h2><p>Aici vor apărea competițiile oficiale.</p></div></div>
-<div class="tournament"><div><span class="tag">ÎN CURÂND</span><h3>Primul turneu ROMANIA ESPORTS</h3><p>Vom anunța aici data, formatul, divizia, regulamentul și premiile după configurarea înscrierilor.</p></div><a class="btn secondary" href="#inscriere">Vreau să particip</a></div>
-<div class="notice">Important: momentan aceasta este pagina publică de prezentare. Înscrierile reale, conturile jucătorilor, clasamentele automate și panoul de administrare vor necesita conectarea unui serviciu de date și a unui sistem de autentificare.</div></section>
-<section id="inscriere"><div class="formbox"><div><div class="eyebrow">Fă primul pas</div><h3>Interesat de competiții?</h3><p>Completează formularul demonstrativ pentru a vedea ce informații vom colecta la înscrierea oficială.</p><p style="font-size:12px">Acest formular este momentan o previzualizare și nu trimite date către un server.</p></div>
-<form id="joinForm">
-<label>Nume / nickname<input required placeholder="Ex: Ursu"></label>
-<label>Discord<input placeholder="Ex: nume#0000 sau @nume"></label>
-<label>Divizie<select required><option value="">Alege divizia</option><option>PC</option><option>Mobile</option></select></label>
-<label>Format<select required><option value="">Alege formatul</option><option>1v1</option><option>2v2</option><option>5v5</option></select></label>
-<label class="full">Numele echipei (dacă este cazul)<input placeholder="Numele echipei"></label>
-<button class="btn primary full" type="submit">Previzualizează înscrierea</button><div class="form-msg full" id="formMsg" aria-live="polite"></div>
-</form></div></section>
+<main class="shell">
+  <div class="hero">
+    <div><div class="eyebrow"><i class="dot"></i> Competiții • Comunitate • Fair-play</div>
+      <h1>JOACĂ.<br><span>CONCUREAZĂ.</span><br>CU ROMÂNIA.</h1>
+      <p>Platformă competitivă pentru jucătorii români de Standoff 2. Găsește-ți echipa, intră în turnee și urmărește-ți progresul — separat pentru PC și Mobile.</p>
+      <div class="actions"><a class="btn primary" href="#turnee">Explorează turneele ↗</a><a class="btn" href="#divizii">Descoperă diviziile</a></div>
+    </div>
+    <aside class="hero-card"><div class="card-kicker">ROMANIA ESPORTS / SEZONUL 01</div><h2>Următorul nivel<br>începe aici.</h2><p>Construiește-ți profilul competitiv și găsește-ți locul în comunitate.</p>
+      <div class="stat-grid"><div class="stat"><b id="playerCount">—</b><span>Jucători</span></div><div class="stat"><b id="teamCount">—</b><span>Echipe</span></div><div class="stat"><b id="tournamentCount">—</b><span>Turnee</span></div><div class="stat"><b>PC / Mobile</b><span>Divizii</span></div></div>
+    </aside>
+  </div>
+
+  <section id="divizii"><div class="section-head"><div><div class="eyebrow2">Alege-ți platforma</div><h2>Două divizii. O singură comunitate.</h2></div><p>Competiții organizate separat, în funcție de platformă.</p></div>
+    <div class="grid"><article class="panel"><div class="platform-icon">⌨</div><h3>PC Division</h3><p>Competiții dedicate jucătorilor de pe PC și emulator.</p><div class="format-row"><span class="tag">1v1</span><span class="tag">2v2</span><span class="tag">5v5</span></div></article>
+    <article class="panel"><div class="platform-icon">▣</div><h3>Mobile Division</h3><p>Competiții dedicate comunității de pe telefon și tabletă.</p><div class="format-row"><span class="tag">1v1</span><span class="tag">2v2</span><span class="tag">5v5</span></div></article>
+    <article class="panel"><div class="platform-icon">✦</div><h3>Fair-play first</h3><p>Reguli clare, rezultate transparente și respect între participanți.</p><div class="format-row"><span class="tag">Comunitate</span><span class="tag">Competiție</span></div></article></div>
+  </section>
+
+  <section id="turnee"><div class="section-head"><div><div class="eyebrow2">Competiții oficiale</div><h2>Turnee disponibile</h2></div><p>Înscrierile sunt asociate contului tău.</p></div>
+    <div class="panel"><div id="tournamentList" class="list"><div class="empty">Se încarcă turneele din platformă…</div></div></div>
+  </section>
+
+  <section id="echipe"><div class="section-head"><div><div class="eyebrow2">Construiește-ți rosterul</div><h2>Echipele comunității</h2></div><p>Creează o echipă și începe recrutarea.</p></div>
+    <div class="two"><div class="panel"><h3>Echipe înregistrate</h3><div id="teamList" class="list"><div class="empty">Se încarcă echipele…</div></div></div>
+    <div class="panel"><h3>Creează o echipă</h3><form id="teamForm" class="form-grid"><div class="field full"><label>Numele echipei</label><input id="teamName" required maxlength="40" placeholder="Ex: Nova Esports"></div><div class="field"><label>Tag (unic)</label><input id="teamTag" required maxlength="6" placeholder="NOVA"></div><div class="field"><label>Platformă</label><select id="teamPlatform"><option>PC</option><option>MOBILE</option></select></div><div class="field full"><button class="btn primary" type="submit">Creează echipa</button></div></form><div class="notice">Ai nevoie să fii conectat cu Discord. Vei deveni automat căpitanul echipei.</div></div></div>
+  </section>
+
+  <section id="clasament"><div class="section-head"><div><div class="eyebrow2">Performanță</div><h2>Clasamentul jucătorilor</h2></div><p>Profiluri înregistrate în ROMANIA ESPORTS.</p></div>
+    <div class="panel"><div id="leaderboard" class="list"><div class="empty">Se încarcă jucătorii…</div></div></div>
+  </section>
+
+  <section id="contul-meu"><div class="section-head"><div><div class="eyebrow2">Zona jucătorului</div><h2>Contul meu</h2></div><p>Completează datele competitive ale profilului.</p></div>
+    <div id="signedOut" class="empty">Conectează-te cu Discord pentru a-ți crea și administra profilul.</div>
+    <div id="profileArea" class="profile-layout hidden"><div class="panel"><div class="profile-top"><img id="profileAvatar" class="avatar" alt=""><div><h3 id="profileName">Jucător</h3><p id="profileDiscord" class="notice">Cont Discord conectat</p></div></div><div class="profile-stats"><div class="stat"><b id="profilePlatform">—</b><span>Platformă</span></div><div class="stat"><b id="profileRank">—</b><span>Rank</span></div><div class="stat"><b id="profileKd">0.00</b><span>KD</span></div></div></div>
+      <div class="panel"><h3>Editează profilul</h3><form id="profileForm" class="form-grid"><div class="field full"><label>Nickname Standoff 2</label><input id="gameNickname" maxlength="32" placeholder="Nickname-ul tău"></div><div class="field"><label>Platformă</label><select id="profilePlatformInput"><option value="">Alege platforma</option><option>PC</option><option>MOBILE</option></select></div><div class="field"><label>Rank</label><input id="rankInput" maxlength="32" placeholder="Ex: Master"></div><div class="field"><label>KD</label><input id="kdInput" type="number" min="0" max="99.99" step="0.01" placeholder="Ex: 1.65"></div><div class="field full"><button class="btn primary" type="submit">Salvează profilul</button></div></form></div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap foot"><span><strong style="color:white">ROMANIA ESPORTS</strong> · Comunitate Standoff 2 România</span><span>PC separat de Mobile · 1v1 / 2v2 / 5v5</span></div></footer>
-<script>
-document.getElementById('joinForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('formMsg').textContent='Previzualizare completată. Înscrierile oficiale vor fi activate după conectarea sistemului de înregistrare.';});
+<footer><div class="shell footer-row"><span>© 2026 ROMANIA ESPORTS TEAM</span><span>STANDOFF 2 • COMPETITIVE COMMUNITY • ROMÂNIA</span></div></footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Păstrează aici valorile tale din Supabase: Project URL și Publishable Key.
+const SUPABASE_URL = 'https://ouqlmyfcvzoetuiadsqy.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_C6wniwU_CTw4z0eiYOfaIg_om8BvaOr';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = (id) => document.getElementById(id);
+let currentUser = null;
+let currentProfile = null;
+let toastTimer;
+function toast(message){$('toast').textContent=message;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),4200)}
+function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function avatarFor(user){const meta=user?.user_metadata||{};return meta.avatar_url||meta.picture||''}
+function displayName(user){const m=user?.user_metadata||{};return m.full_name||m.name||m.user_name||m.preferred_username||user?.email?.split('@')[0]||'Jucător'}
+function setSignedIn(user){
+ currentUser=user;
+ const signed=!!user;
+ $('loginBtn').classList.toggle('hidden',signed);$('logoutBtn').classList.toggle('hidden',!signed);
+ $('userChip').classList.toggle('hidden',!signed);$('signedOut').classList.toggle('hidden',signed);$('profileArea').classList.toggle('hidden',!signed);
+ if(signed){const name=displayName(user),av=avatarFor(user);$('navName').textContent=name;$('profileName').textContent=name;$('profileDiscord').textContent='Conectat prin Discord';$('navAvatar').src=av;$('profileAvatar').src=av;}
+}
+async function loadProfile(){
+ if(!currentUser)return;
+ const {data,error}=await supabase.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();
+ if(error){toast('Nu am putut încărca profilul: '+error.message);return}
+ currentProfile=data;
+ if(data){$('gameNickname').value=data.game_nickname||'';$('profilePlatformInput').value=data.platform||'';$('rankInput').value=data.rank||'';$('kdInput').value=data.kd??'';$('profilePlatform').textContent=data.platform||'—';$('profileRank').textContent=data.rank||'—';$('profileKd').textContent=Number(data.kd||0).toFixed(2);}
+}
+async function loadTeams(){
+ const {data,error}=await supabase.from('teams').select('id,name,tag,platform,created_at').order('created_at',{ascending:false}).limit(30);
+ if(error){$('teamList').innerHTML='<div class="empty">Nu s-au putut încărca echipele.</div>';return}
+ $('teamCount').textContent=data.length;
+ $('teamList').innerHTML=data.length?data.map(t=>`<div class="list-item"><div><strong>${escapeHtml(t.name)} <span class="tag">${escapeHtml(t.tag)}</span></strong><small>${escapeHtml(t.platform)} division</small></div><span class="status">ACTIVĂ</span></div>`).join(''):'<div class="empty">Nu există încă echipe. Creează prima echipă!</div>';
+}
+async function loadTournaments(){
+ const {data,error}=await supabase.from('tournaments').select('id,name,platform,format,prize,status,start_date').order('created_at',{ascending:false}).limit(30);
+ if(error){$('tournamentList').innerHTML='<div class="empty">Nu s-au putut încărca turneele.</div>';return}
+ $('tournamentCount').textContent=data.length;
+ $('tournamentList').innerHTML=data.length?data.map(t=>`<div class="list-item"><div><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.platform)} • ${escapeHtml(t.format)} • Premiu: ${escapeHtml(t.prize||'Anunț în curând')}</small></div><span class="status">${escapeHtml((t.status||'upcoming').toUpperCase())}</span></div>`).join(''):'<div class="empty">Nu există turnee publicate momentan.</div>';
+}
+async function loadLeaderboard(){
+ const {data,error}=await supabase.from('profiles').select('username,game_nickname,platform,rank,kd').order('kd',{ascending:false}).limit(20);
+ if(error){$('leaderboard').innerHTML='<div class="empty">Nu s-a putut încărca clasamentul.</div>';return}
+ $('playerCount').textContent=data.length;
+ $('leaderboard').innerHTML=data.length?data.map((p,i)=>`<div class="list-item"><div><strong>#${i+1} ${escapeHtml(p.game_nickname||p.username||'Jucător')}</strong><small>${escapeHtml(p.platform||'Platformă nespecificată')} • ${escapeHtml(p.rank||'Rank nespecificat')}</small></div><span class="tag">KD ${Number(p.kd||0).toFixed(2)}</span></div>`).join(''):'<div class="empty">Clasamentul se va popula când jucătorii își completează profilurile.</div>';
+}
+$('loginBtn').addEventListener('click',async()=>{
+ const {error}=await supabase.auth.signInWithOAuth({provider:'discord',options:{redirectTo:window.location.origin}});
+ if(error)toast('Eroare Discord: '+error.message);
+});
+$('logoutBtn').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error)toast(error.message);else toast('Te-ai deconectat.')});
+$('profileForm').addEventListener('submit',async(e)=>{
+ e.preventDefault();if(!currentUser)return toast('Conectează-te mai întâi.');
+ const kd=Number($('kdInput').value||0);
+ if(kd<0||kd>99.99)return toast('Introdu un KD valid.');
+ const payload={id:currentUser.id,username:displayName(currentUser),avatar_url:avatarFor(currentUser),game_nickname:$('gameNickname').value.trim()||null,platform:$('profilePlatformInput').value||null,rank:$('rankInput').value.trim()||null,kd};
+ const {error}=await supabase.from('profiles').update(payload).eq('id',currentUser.id);
+ if(error){toast('Nu am putut salva profilul: '+error.message);return}
+ toast('Profilul a fost salvat!');await loadProfile();await loadLeaderboard();
+});
+$('teamForm').addEventListener('submit',async(e)=>{
+ e.preventDefault();if(!currentUser)return toast('Conectează-te cu Discord pentru a crea o echipă.');
+ const name=$('teamName').value.trim(),tag=$('teamTag').value.trim().toUpperCase(),platform=$('teamPlatform').value;
+ const {error}=await supabase.from('teams').insert({name,tag,platform,captain_id:currentUser.id});
+ if(error){toast('Nu am putut crea echipa: '+error.message);return}
+ $('teamForm').reset();toast('Echipa a fost creată!');await loadTeams();
+});
+async function refresh(){
+ const {data:{session},error}=await supabase.auth.getSession();
+ if(error)toast(error.message);
+ setSignedIn(session?.user||null);
+ if(currentUser)await loadProfile();
+ await Promise.all([loadTeams(),loadTournaments(),loadLeaderboard()]);
+}
+supabase.auth.onAuthStateChange((_event,session)=>{setTimeout(async()=>{setSignedIn(session?.user||null);if(currentUser)await loadProfile()},0)});
+if(SUPABASE_URL.includes('PUNE_AICI')||SUPABASE_KEY.includes('PUNE_AICI')){
+ toast('Completează API URL și Publishable Key în codul site-ului.');
+ $('teamList').innerHTML='<div class="empty">Configurează Supabase pentru a încărca echipele.</div>';
+ $('tournamentList').innerHTML='<div class="empty">Configurează Supabase pentru a încărca turneele.</div>';
+ $('leaderboard').innerHTML='<div class="empty">Configurează Supabase pentru a încărca clasamentul.</div>';
+}else{refresh();}
 </script>
-</body></html>
+</body>
+</html>
