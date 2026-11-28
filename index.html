@@ -155,16 +155,85 @@ async function loadTournaments(){
  $('tournamentList').innerHTML=data.length?data.map(t=>`<div class="list-item"><div><strong>${escapeHtml(t.name)}</strong><small>${escapeHtml(t.platform)} • ${escapeHtml(t.format)} • Premiu: ${escapeHtml(t.prize||'Anunț în curând')}</small></div><span class="status">${escapeHtml((t.status||'upcoming').toUpperCase())}</span></div>`).join(''):'<div class="empty">Nu există turnee publicate momentan.</div>';
 }
 
+
 async function loadLeaderboard(){
  const {data,error}=await supabase
   .from('profiles')
-  .select('username,game_nickname,platform,rank,kd')
+  .select('username,avatar_url,game_nickname,platform,rank,kd,country')
   .order('kd',{ascending:false});
 
  if(error){
   $('leaderboard').innerHTML='<div class="empty">Nu s-a putut încărca clasamentul.</div>';
   return;
  }
+
+ const players=data||[];
+
+ $('leaderboard').innerHTML=`
+  <div style="margin-bottom:15px">
+   <select id="leaderboardFilter" class="input">
+    <option value="all">GENERAL</option>
+    <option value="pc">PC</option>
+    <option value="mobile">MOBILE</option>
+   </select>
+  </div>
+  <div id="leaderboardList"></div>
+ `;
+
+ function renderLeaderboard(filter){
+  const filtered=players.filter(p=>{
+   const platform=String(p.platform||'').toLowerCase();
+   if(filter==='pc') return platform.includes('pc');
+   if(filter==='mobile') return platform.includes('mobile');
+   return true;
+  });
+
+  const flags={
+   'România':'🇷🇴',
+   'United Kingdom':'🇬🇧',
+   'Germany':'🇩🇪',
+   'France':'🇫🇷',
+   'Italy':'🇮🇹',
+   'Spain':'🇪🇸',
+   'Moldova':'🇲🇩',
+   'Other':'🌍'
+  };
+
+  $('playerCount').textContent=filtered.length;
+
+  $('leaderboardList').innerHTML=filtered.length
+   ?filtered.map((p,i)=>`
+    <div class="list-item">
+     <div style="display:flex;align-items:center;gap:12px">
+      <img src="${escapeHtml(p.avatar_url||'')}"
+       onerror="this.style.display='none'"
+       style="width:44px;height:44px;border-radius:50%;object-fit:cover;background:#17243b"
+       alt="Avatar">
+      <div>
+       <strong>
+        ${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}
+        ${escapeHtml(p.game_nickname||p.username||'Jucător')}
+       </strong>
+       <small>
+        ${flags[p.country]||'🌍'} ${escapeHtml(p.country||'Țară nespecificată')}
+        • ${escapeHtml(p.platform||'Platformă nespecificată')}
+        • ${escapeHtml(p.rank||'Rank nespecificat')}
+       </small>
+      </div>
+     </div>
+     <span class="tag">KD ${Number(p.kd||0).toFixed(2)}</span>
+    </div>
+   `).join('')
+   :'<div class="empty">Nu există jucători în această categorie.</div>';
+ }
+
+ $('leaderboardFilter').addEventListener('change',e=>{
+  renderLeaderboard(e.target.value);
+ });
+
+ renderLeaderboard('all');
+}
+
 
  const players=data||[];
 
