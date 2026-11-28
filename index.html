@@ -251,6 +251,43 @@ $('teamForm').addEventListener('submit',async(e)=>{
  if(error){toast('Nu am putut crea echipa: '+error.message);return}
  $('teamForm').reset();toast('Echipa a fost creată!');await loadTeams();
 });
+  
+document.getElementById('createMatchBtn')?.addEventListener('click', async () => {
+  const message = document.getElementById('matchMessage');
+  const button = document.getElementById('createMatchBtn');
+
+  if (!currentUser) {
+    message.textContent = 'Conectează-te cu Discord înainte să creezi un meci.';
+    return;
+  }
+
+  button.disabled = true;
+  message.textContent = 'Se creează meciul...';
+
+  const mode = document.getElementById('matchMode').value;
+
+  const { data, error } = await supabase
+    .from('matches')
+    .insert({
+      mode,
+      created_by: currentUser.id
+    })
+    .select()
+    .single();
+
+  button.disabled = false;
+
+  if (error) {
+    message.textContent = 'Eroare: ' + error.message;
+    return;
+  }
+
+  document.getElementById('activeMatch').innerHTML =
+    '<h3>Meci creat!</h3><p>Mod: ' + data.mode +
+    '</p><p>Cod cameră: Se completează după crearea camerei în joc.</p>';
+
+  message.textContent = 'Meciul a fost creat cu succes!';
+});
 async function refresh(){
  const {data:{session},error}=await supabase.auth.getSession();
  if(error)toast(error.message);
