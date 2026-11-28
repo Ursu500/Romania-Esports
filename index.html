@@ -383,15 +383,183 @@ footer{
   .field.full{grid-column:auto}
   .right .user-chip span{display:none}
   .brand{font-size:12px}
+  
+/* ROMANIA ESPORTS - FACEIT INSPIRED LAYOUT */
+
+body{
+  padding-left:250px;
+  background:#090909;
+}
+
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  width:250px;
+  background:#111;
+  border-right:1px solid #292929;
+  padding:24px 16px;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+
+.sidebar .brand{
+  padding:0 8px 30px;
+  font-size:12px;
+}
+
+.side-label{
+  color:#777;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  margin:22px 10px 10px;
+}
+
+.side-nav{
+  display:grid;
+  gap:5px;
+}
+
+.side-nav a{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px;
+  color:#aaa;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:750;
+  border-radius:8px;
+  transition:.2s;
+}
+
+.side-nav a:hover,
+.side-nav a.active{
+  background:#302016;
+  color:#ff8730;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.discord-link{
+  display:block;
+  color:#ff944d;
+  text-decoration:none;
+  background:#21160f;
+  padding:12px;
+  border-radius:8px;
+  font-size:12px;
+}
+
+.side-version{
+  color:#666;
+  font-size:9px;
+  margin:20px 8px 0;
+}
+
+.topbar{
+  height:68px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:#101010;
+  border-bottom:1px solid #292929;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 28px;
+}
+
+.topbar-left{
+  color:#aaa;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.online-dot{
+  display:inline-block;
+  width:7px;
+  height:7px;
+  background:#45d6a0;
+  border-radius:50%;
+  margin-right:8px;
+}
+
+main.shell{
+  max-width:1600px;
+  padding:0 30px;
+}
+
+@media(max-width:850px){
+  body{padding-left:0}
+  .sidebar{
+    width:100%;
+    height:auto;
+    bottom:auto;
+    position:relative;
+    padding:12px;
+  }
+  .sidebar .brand{padding:5px 8px 12px}
+  .sidebar-bottom{display:none}
+  .side-label{margin-top:10px}
+  .side-nav{
+    display:flex;
+    overflow-x:auto;
+  }
+  .side-nav a{white-space:nowrap}
+  .topbar{padding:0 15px}
+  main.shell{padding:0 16px}
 }
 </style>
 </head>
 <body>
-<header><div class="shell top">
-  <a class="brand" href="#" style="color:inherit;text-decoration:none"><span class="mark">RE</span><span>ROMANIA ESPORTS<small>COMPETITIVE HUB</small></span></a>
-  <nav><a href="#divizii">DIVIZII</a><a href="#turnee">TURNEE</a><a href="#echipe">ECHIPE</a><a href="#clasament">CLASAMENT</a></nav>
-  <div class="right"><div id="userChip" class="user-chip hidden"><img id="navAvatar" class="avatar" alt=""><span id="navName"></span></div><button id="loginBtn" class="btn primary">Conectare Discord</button><button id="logoutBtn" class="btn ghost hidden">Ieșire</button></div>
-</div></header>
+<aside class="sidebar">
+  <a class="brand" href="#" style="color:inherit;text-decoration:none">
+    <span class="mark">RE</span>
+    <span>ROMANIA ESPORTS<small>COMPETITIVE PLATFORM</small></span>
+  </a>
+
+  <div class="side-label">MENIU PRINCIPAL</div>
+  <nav class="side-nav">
+    <a href="#" class="active">⌂ Dashboard</a>
+    <a href="#matchmaking">⚔ Joacă</a>
+    <a href="#clasament">🏆 Clasamente</a>
+    <a href="#echipe">♛ Echipe</a>
+    <a href="#turnee">◈ Turnee</a>
+  </nav>
+
+  <div class="side-label">CONTUL MEU</div>
+  <nav class="side-nav">
+    <a href="#contul-meu">◉ Profilul meu</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="side-label">COMUNITATE</div>
+    <a href="#discord" class="discord-link">Discord ROMANIA ESPORTS</a>
+    <div class="side-version">ROMANIA ESPORTS · SEASON 01</div>
+  </div>
+</aside>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="online-dot"></span>
+    PLATFORMĂ COMPETITIVĂ
+  </div>
+  <div class="right">
+    <div id="userChip" class="user-chip hidden">
+      <img id="navAvatar" class="avatar" alt="">
+      <span id="navName"></span>
+    </div>
+    <button id="loginBtn" class="btn primary">Conectare Discord</button>
+    <button id="logoutBtn" class="btn ghost hidden">Ieșire</button>
+  </div>
+</header>
 <main class="shell">
   <div class="hero">
     <div><div class="eyebrow"><i class="dot"></i> Competiții • Comunitate • Fair-play</div>
