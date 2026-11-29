@@ -54,7 +54,7 @@ footer{margin:45px 0 15px;padding-top:20px;border-top:1px solid var(--line);colo
 const SUPABASE_URL = "https://ouqlmyfcvzoetuiadsqy.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_C6wniwU_CTw4z0eiYOfaIg_om8BvaOR";
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-const configured = SUPABASE_ANON_KEY !== "sb_publishable_C6wniwU_CTw4z0eiYOfaIg_om8BvaOR";
+const configured = SUPABASE_ANON_KEY.startsWith("sb_publishable_") || SUPABASE_ANON_KEY.startsWith("eyJ");
 const supabase = configured ? createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
 let currentUser = null;
